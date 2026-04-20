@@ -1,0 +1,67 @@
+name: PairPlan
+options:
+  bundleIdPrefix: com.example.pairplan
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "" # set to your Apple Developer team ID
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  PairPlanShared:
+    path: PairPlanShared
+
+targets:
+  PairPlan:
+    type: application
+    platform: iOS
+    sources:
+      - path: PairPlan
+        excludes:
+          - "**/*.entitlements"
+          - "Info.plist"
+    info:
+      path: PairPlan/Info.plist
+    entitlements:
+      path: PairPlan/PairPlan.entitlements
+    dependencies:
+      - package: PairPlanShared
+      - target: PairPlanWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.pairplan
+        INFOPLIST_FILE: PairPlan/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PairPlan/PairPlan.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+
+  PairPlanWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PairPlanWidget
+        excludes:
+          - "**/*.entitlements"
+          - "Info.plist"
+    info:
+      path: PairPlanWidget/Info.plist
+    entitlements:
+      path: PairPlanWidget/PairPlanWidget.entitlements
+    dependencies:
+      - package: PairPlanShared
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.pairplan.widget
+        INFOPLIST_FILE: PairPlanWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PairPlanWidget/PairPlanWidget.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
